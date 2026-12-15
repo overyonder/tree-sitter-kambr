@@ -21,21 +21,10 @@ each parser accepts it.
 
 ## Publishing
 
-Run package checks before uploading to a registry. The `Check generated
-bindings` workflow runs on source changes and is also a prerequisite of
-`Publish language packages`. A failed check prevents every upload.
+Check packages before uploading to a registry. The Check generated bindings workflow runs on source changes and is a prerequisite of Publish language packages, and a failure of check will block all uploads.
 
-The npm check installs the actual tarball in a fresh Node consumer and runs
-the binding test. Python builds a wheel from the source archive, checks the
-distribution metadata, then installs and tests each artifact in a fresh
-environment. Rust builds and tests both the checkout and packaged crate.
-Go and Swift bindings run their own checks too.
+The npm check installs the tarball into a fresh Node consumer and runs the binding test. Python builds a wheel from the source archive, validates the metadata for the distribution, and installs and runs the tests on the artifacts in a fresh environment. Rust builds and runs the tests on the checkout and the packaged crate. The Go and Swift bindings also run checks.
 
-Publish the tested npm and Python artifacts. Cargo uses `cargo package` to
-verify its archive matches the tested crate before requesting registry credentials.
-Successful uploads establish publication only. Our checks are completed
-before upload, without using a registry's acceptance checks as a smoke suite.
+Upload the validated npm and Python packages. Cargo runs cargo package to ensure that the uploaded archive matches the tested crate before prompting for credentials. Uploading packages only establishes publication if successful; we run our validation before upload without using the registry's acceptance as our own smoke suite.
 
-The publishing workflow accepts `source_ref` for a checked release tag or
-commit. Its package checks and publishing jobs all use that source, so a
-workflow repair can publish an existing release without changing its tag.
+The publishing workflow will accept `source_ref` as a checked release tag or commit. The package check and publish jobs in the publishing workflow will use that source, so you can fix a workflow and publish an existing release without changing the tag.
