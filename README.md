@@ -1,6 +1,6 @@
 # tree-sitter-kambr
 
-This repository contains the [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar and syntax-highlighting queries for [Kambr](https://kambr.over-yonder.tech/), a language and compiler for verified SIMD code. It ships the generated C parser and bindings for C, Go, Node.js, Python, Rust and Swift, and tests the grammar against the parser in `kambrc`.
+This repository contains the [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar and syntax-highlighting queries for [Kambr](https://kambr-lang.org/), a language and compiler for verified SIMD code. It ships the generated C parser and bindings for C, Go, Node.js, Python, Rust and Swift, and tests the grammar against the parser in `kambrc`.
 
 ## Use the grammar
 
