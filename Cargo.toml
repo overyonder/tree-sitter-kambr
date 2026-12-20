@@ -7,7 +7,7 @@ license-file = "LICENSE"
 readme = "README.md"
 keywords = ["incremental", "parsing", "tree-sitter", "kambr"]
 categories = ["parser-implementations", "parsing", "text-editors"]
-repository = "https://github.com/rakelang/tree-sitter-kambr"
+repository = "https://github.com/overyonder/tree-sitter-kambr"
 edition = "2021"
 autoexamples = false
 

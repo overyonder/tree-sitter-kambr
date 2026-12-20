@@ -23,7 +23,7 @@
       }
     ],
     "links": {
-      "repository": "https://github.com/rakelang/tree-sitter-kambr"
+      "repository": "https://github.com/overyonder/tree-sitter-kambr"
     }
   },
   "bindings": {

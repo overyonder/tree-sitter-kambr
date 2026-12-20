@@ -4,17 +4,34 @@ Parse [Kambr](https://kambr.over-yonder.tech/) source files and highlight them i
 
 ## Use the grammar
 
-| Consumer | Installation |
+To use the current source, clone the grammar beside your project.
+
+```sh
+git clone https://github.com/overyonder/tree-sitter-kambr.git
+```
+
+From your project directory, pick the command for your binding. The checkout includes the generated C parser. Building it requires a C compiler. The Node.js binding also uses C++ and Make on Unix.
+
+| Consumer | From the checkout |
+| --- | --- |
+| Node.js | `npm install --install-links tree-sitter ../tree-sitter-kambr` |
+| Python | `python -m pip install '../tree-sitter-kambr[core]'` |
+| Rust | `cargo add --path ../tree-sitter-kambr` |
+| Go | `go mod edit -replace github.com/overyonder/tree-sitter-kambr=../tree-sitter-kambr`, then `go get github.com/overyonder/tree-sitter-kambr/bindings/go` |
+| C | [Header](bindings/c/tree_sitter/tree-sitter-kambr.h) with [parser](src/parser.c) and [scanner](src/scanner.c) |
+| Swift | [Swift package](Package.swift) |
+
+For published releases, install from your package manager.
+
+| Consumer | Registry command |
 | --- | --- |
 | Node.js | `npm install tree-sitter tree-sitter-kambr` |
 | Python | `python -m pip install 'tree-sitter-kambr[core]'` |
 | Rust | `cargo add tree-sitter-kambr` |
-| Go | `go get github.com/rakelang/tree-sitter-kambr/bindings/go` |
-| C | [Header](bindings/c/tree_sitter/tree-sitter-kambr.h) with [parser](src/parser.c) and [scanner](src/scanner.c) |
-| Swift | [Swift package](Package.swift) |
+| Go | `go get github.com/overyonder/tree-sitter-kambr/bindings/go` |
 
 Use the [highlighting queries](queries/highlights.scm) for `.kambr` files.
-The [compiler](https://github.com/rakelang/kambr) checks types and
+The [compiler](https://github.com/overyonder/kambr) checks types and
 generates code.
 
 ## Build and test

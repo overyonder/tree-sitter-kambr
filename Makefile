@@ -1,5 +1,5 @@
 LANGUAGE_NAME := tree-sitter-kambr
-HOMEPAGE_URL := https://github.com/rakelang/tree-sitter-kambr
+HOMEPAGE_URL := https://github.com/overyonder/tree-sitter-kambr
 VERSION := 0.8.0
 DESCRIPTION := Tree-sitter grammar for Kambr, a vector-first SIMD language
 
