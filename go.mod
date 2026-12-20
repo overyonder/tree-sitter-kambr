@@ -1,4 +1,4 @@
-module github.com/rakelang/tree-sitter-rake
+module github.com/rakelang/tree-sitter-kambr
 
 go 1.22
 

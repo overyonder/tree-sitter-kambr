@@ -1,7 +1,7 @@
 {
-  "name": "tree-sitter-rake",
-  "version": "0.7.0",
-  "description": "Tree-sitter grammar for Rake, a vector-first SIMD language",
+  "name": "tree-sitter-kambr",
+  "version": "0.8.0",
+  "description": "Tree-sitter grammar for Kambr, a vector-first SIMD language",
   "main": "bindings/node/index.js",
   "types": "bindings/node/index.d.ts",
   "type": "module",
@@ -14,11 +14,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rakelang/tree-sitter-rake.git"
+    "url": "git+https://github.com/rakelang/tree-sitter-kambr.git"
   },
   "keywords": [
     "tree-sitter",
-    "rake",
+    "kambr",
     "simd",
     "vector",
     "parser"
@@ -36,16 +36,16 @@
   "scripts": {
     "build": "tree-sitter generate",
     "test": "tree-sitter generate && npm rebuild && tree-sitter test && node --test bindings/node/binding_test.js",
-    "test:differential": "bash ../rake/test/parser_differential.sh",
+    "test:differential": "bash ../kambr/test/parser_differential.sh",
     "parse": "tree-sitter parse"
   },
   "tree-sitter": [
     {
-      "scope": "source.rake",
+      "scope": "source.kambr",
       "file-types": [
-        "rk"
+        "kambr"
       ],
-      "injection-regex": "^rake$",
+      "injection-regex": "^kambr$",
       "highlights": "queries/highlights.scm"
     }
   ],

@@ -1,4 +1,4 @@
-//! This crate provides Rake language support for the [tree-sitter] parsing library.
+//! This crate provides Kambr language support for the [tree-sitter] parsing library.
 //!
 //! Typically, you will use the [`LANGUAGE`] constant to add this language to a
 //! tree-sitter [`Parser`], and then use the parser to parse some code:
@@ -7,10 +7,10 @@
 //! let code = r#"
 //! "#;
 //! let mut parser = tree_sitter::Parser::new();
-//! let language = tree_sitter_rake::LANGUAGE;
+//! let language = tree_sitter_kambr::LANGUAGE;
 //! parser
 //!     .set_language(&language.into())
-//!     .expect("Error loading Rake parser");
+//!     .expect("Error loading Kambr parser");
 //! let tree = parser.parse(code, None).unwrap();
 //! assert!(!tree.root_node().has_error());
 //! ```
@@ -21,11 +21,11 @@
 use tree_sitter_language::LanguageFn;
 
 extern "C" {
-    fn tree_sitter_rake() -> *const ();
+    fn tree_sitter_kambr() -> *const ();
 }
 
 /// The tree-sitter [`LanguageFn`] for this grammar.
-pub const LANGUAGE: LanguageFn = unsafe { LanguageFn::from_raw(tree_sitter_rake) };
+pub const LANGUAGE: LanguageFn = unsafe { LanguageFn::from_raw(tree_sitter_kambr) };
 
 /// The content of the [`node-types.json`] file for this grammar.
 ///
@@ -56,10 +56,10 @@ mod tests {
         let language = super::LANGUAGE.into();
         parser
             .set_language(&language)
-            .expect("Error loading Rake parser");
+            .expect("Error loading Kambr parser");
         let tree = parser
             .parse("scratch identity(values: f32s) -> f32s:\n  values\n", None)
-            .expect("Error parsing Rake source");
+            .expect("Error parsing Kambr source");
         assert!(!tree.root_node().has_error());
         tree_sitter::Query::new(&language, super::HIGHLIGHTS_QUERY)
             .expect("Error loading packaged highlighting queries");

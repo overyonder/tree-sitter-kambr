@@ -86,7 +86,7 @@ jobs:
         run: |
           cargo package --locked
           version="$(sed -n 's/^version = "\([^"]*\)"$/\1/p' Cargo.toml)"
-          cmp "$RUNNER_TEMP/rust-distribution/tree-sitter-rake-$version.crate" "target/package/tree-sitter-rake-$version.crate"
+          cmp "$RUNNER_TEMP/rust-distribution/tree-sitter-kambr-$version.crate" "target/package/tree-sitter-kambr-$version.crate"
       - id: auth
         uses: rust-lang/crates-io-auth-action@v1
       - run: cargo publish --locked

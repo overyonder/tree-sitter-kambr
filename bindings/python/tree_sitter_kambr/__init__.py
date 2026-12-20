@@ -1,4 +1,4 @@
-"""Tree-sitter grammar for Rake, a vector-first SIMD language."""
+"""Tree-sitter grammar for Kambr, a vector-first SIMD language."""
 
 from importlib.resources import files as _files
 

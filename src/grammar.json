@@ -1,6 +1,6 @@
 {
   "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
-  "name": "rake",
+  "name": "kambr",
   "word": "identifier",
   "rules": {
     "source_file": {
@@ -58,7 +58,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "rake_definition"
+          "name": "comb_definition"
         },
         {
           "type": "SEQ",
@@ -470,12 +470,12 @@
         }
       ]
     },
-    "rake_definition": {
+    "comb_definition": {
       "type": "SEQ",
       "members": [
         {
           "type": "STRING",
-          "value": "rake"
+          "value": "comb"
         },
         {
           "type": "FIELD",

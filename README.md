@@ -1,30 +1,39 @@
-# Tree-sitter Rake
+# Tree-sitter Kambr
 
-This repository provides the Tree-sitter grammar and highlighting queries for
-[Rake](https://rake-lang.org), together with C, Go, Node.js, Python, Rust and
-Swift bindings generated from Tree-sitter's package templates.
+Parse [Kambr](https://kambr.over-yonder.tech/) source files and highlight them in your editor. The grammar recognises `comb` declarations, tines, sweeps and explicit scalar work in `slow` blocks.
 
-`nix develop` supplies the pinned local package-check tools. Cargo output uses
-this project's own directory under the host's target root, or an explicitly
-announced cache-directory fallback. Swift checks use the Apple toolchain on
-the macOS GitHub runner.
+## Use the grammar
+
+| Consumer | Installation |
+| --- | --- |
+| Node.js | `npm install tree-sitter tree-sitter-kambr` |
+| Python | `python -m pip install 'tree-sitter-kambr[core]'` |
+| Rust | `cargo add tree-sitter-kambr` |
+| Go | `go get github.com/rakelang/tree-sitter-kambr/bindings/go` |
+| C | [Header](bindings/c/tree_sitter/tree-sitter-kambr.h) with [parser](src/parser.c) and [scanner](src/scanner.c) |
+| Swift | [Swift package](Package.swift) |
+
+Use the [highlighting queries](queries/highlights.scm) for `.kambr` files.
+The [compiler](https://github.com/rakelang/kambr) checks types and
+generates code.
+
+## Build and test
+
+For local development, clone the compiler and grammar into sibling directories named `kambr` and `tree-sitter-kambr`. Build the compiler first. From the grammar directory run
 
 ```sh
+nix develop
+npm ci
 npm test
 npm run test:differential
 ```
 
-The first command regenerates the parser and runs its corpus and highlighting
-tests. The differential check parses every source file in Rake's compiler test
-manifest with both Tree-sitter and the current compiler, then compares whether
-each parser accepts it.
+`npm test` regenerates the parser and checks the corpus, highlights and Node.js binding. The differential test runs the same Kambr programs through both parsers and compares which files they accept.
 
-## Publishing
+The development shell includes the Go, Python and Rust tools. It prints the Cargo cache directory if the host has no shared target directory. The macOS runner checks the Swift package with Apple's toolchain.
 
-Check packages before uploading to a registry. The Check generated bindings workflow runs on source changes and is a prerequisite of Publish language packages, and a failure of check will block all uploads.
+## Publish the bindings
 
-The npm check installs the tarball into a fresh Node consumer and runs the binding test. Python builds a wheel from the source archive, validates the metadata for the distribution, and installs and runs the tests on the artifacts in a fresh environment. Rust builds and runs the tests on the checkout and the packaged crate. The Go and Swift bindings also run checks.
+[Check generated bindings](.github/workflows/check-bindings.yml) builds the npm tarball, Python source archive and wheel, and Rust crate. It installs the packages in fresh environments, exercises each binding and checks Go and Swift.
 
-Upload the validated npm and Python packages. Cargo runs cargo package to ensure that the uploaded archive matches the tested crate before prompting for credentials. Uploading packages only establishes publication if successful; we run our validation before upload without using the registry's acceptance as our own smoke suite.
-
-The publishing workflow will accept `source_ref` as a checked release tag or commit. The package check and publish jobs in the publishing workflow will use that source, so you can fix a workflow and publish an existing release without changing the tag.
+Run [Publish language packages](.github/workflows/publish.yml) once per registry. Set `source_ref` to the checked tag or commit. The workflow reruns the checks and uploads the tested npm and Python artifacts. Cargo repacks the source and compares it byte for byte with the tested crate before publishing.

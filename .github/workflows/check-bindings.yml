@@ -36,16 +36,16 @@ jobs:
         run: |
           npm pack --pack-destination "$RUNNER_TEMP"
           version="$(node -p 'require("./package.json").version')"
-          archive="$RUNNER_TEMP/tree-sitter-rake-$version.tgz"
-          consumer="$(mktemp -d "$RUNNER_TEMP/rake-npm-consumer.XXXXXX")"
+          archive="$RUNNER_TEMP/tree-sitter-kambr-$version.tgz"
+          consumer="$(mktemp -d "$RUNNER_TEMP/kambr-npm-consumer.XXXXXX")"
           cd "$consumer"
           npm init --yes
           npm install "$archive" tree-sitter@0.25.1
-          node node_modules/tree-sitter-rake/bindings/node/binding_test.js
+          node node_modules/tree-sitter-kambr/bindings/node/binding_test.js
       - uses: actions/upload-artifact@v4
         with:
           name: npm-distribution
-          path: ${{ runner.temp }}/tree-sitter-rake-*.tgz
+          path: ${{ runner.temp }}/tree-sitter-kambr-*.tgz
           if-no-files-found: error
 
   python:
@@ -94,7 +94,7 @@ jobs:
         shell: bash
         run: |
           version="$(sed -n 's/^version = "\([^"]*\)"$/\1/p' Cargo.toml)"
-          cargo test --locked --manifest-path "target/package/tree-sitter-rake-$version/Cargo.toml"
+          cargo test --locked --manifest-path "target/package/tree-sitter-kambr-$version/Cargo.toml"
       - uses: actions/upload-artifact@v4
         with:
           name: rust-distribution

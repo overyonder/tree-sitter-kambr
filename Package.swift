@@ -5,16 +5,16 @@ import PackageDescription
 let sources = ["src/parser.c", "src/scanner.c"]
 
 let package = Package(
-    name: "TreeSitterRake",
+    name: "TreeSitterKambr",
     products: [
-        .library(name: "TreeSitterRake", targets: ["TreeSitterRake"]),
+        .library(name: "TreeSitterKambr", targets: ["TreeSitterKambr"]),
     ],
     dependencies: [
         .package(name: "SwiftTreeSitter", url: "https://github.com/tree-sitter/swift-tree-sitter", from: "0.9.0"),
     ],
     targets: [
         .target(
-            name: "TreeSitterRake",
+            name: "TreeSitterKambr",
             dependencies: [],
             path: ".",
             sources: sources,
@@ -25,12 +25,12 @@ let package = Package(
             cSettings: [.headerSearchPath("src")]
         ),
         .testTarget(
-            name: "TreeSitterRakeTests",
+            name: "TreeSitterKambrTests",
             dependencies: [
                 "SwiftTreeSitter",
-                "TreeSitterRake",
+                "TreeSitterKambr",
             ],
-            path: "bindings/swift/TreeSitterRakeTests"
+            path: "bindings/swift/TreeSitterKambrTests"
         )
     ],
     cLanguageStandard: .c11

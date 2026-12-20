@@ -25,10 +25,10 @@ type NodeInfo =
  *
  * @example
  * import Parser from "tree-sitter";
- * import Rake from "tree-sitter-rake";
+ * import Kambr from "tree-sitter-kambr";
  *
  * const parser = new Parser();
- * parser.setLanguage(Rake);
+ * parser.setLanguage(Kambr);
  */
 declare const binding: {
   /**

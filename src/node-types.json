@@ -182,6 +182,58 @@
     }
   },
   {
+    "type": "comb_definition",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "result": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "let_statement",
+          "named": true
+        },
+        {
+          "type": "parameter_list",
+          "named": true
+        },
+        {
+          "type": "sweep_statement",
+          "named": true
+        },
+        {
+          "type": "through_statement",
+          "named": true
+        },
+        {
+          "type": "tine_declaration",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "comparison_predicate",
     "named": true,
     "fields": {},
@@ -1414,58 +1466,6 @@
     "fields": {}
   },
   {
-    "type": "rake_definition",
-    "named": true,
-    "fields": {
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
-      "result": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "type",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "let_statement",
-          "named": true
-        },
-        {
-          "type": "parameter_list",
-          "named": true
-        },
-        {
-          "type": "sweep_statement",
-          "named": true
-        },
-        {
-          "type": "through_statement",
-          "named": true
-        },
-        {
-          "type": "tine_declaration",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "record_definition",
     "named": true,
     "fields": {
@@ -2195,6 +2195,10 @@
       "required": false,
       "types": [
         {
+          "type": "comb_definition",
+          "named": true
+        },
+        {
           "type": "const_definition",
           "named": true
         },
@@ -2212,10 +2216,6 @@
         },
         {
           "type": "pack_definition",
-          "named": true
-        },
-        {
-          "type": "rake_definition",
           "named": true
         },
         {
@@ -3069,6 +3069,10 @@
     "named": false
   },
   {
+    "type": "comb",
+    "named": false
+  },
+  {
     "type": "compact",
     "named": false
   },
@@ -3219,10 +3223,6 @@
   },
   {
     "type": "ptr",
-    "named": false
-  },
-  {
-    "type": "rake",
     "named": false
   },
   {

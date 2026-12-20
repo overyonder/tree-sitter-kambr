@@ -1,4 +1,4 @@
-// Rake's layout tokens, as the compiler's Layout_tokens filter produces them:
+// Kambr's layout tokens, as the compiler's Layout_tokens filter produces them:
 // a newline ends a logical line, an indent opens a deeper body and a dedent
 // closes one. The parser never asks for a newline inside parentheses,
 // brackets or braces, so those lines continue the logical line. Comments and
@@ -47,7 +47,7 @@ static bool scan_block_comment(TSLexer *lexer) {
     return true;
 }
 
-bool tree_sitter_rake_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
+bool tree_sitter_kambr_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
     Scanner *scanner = (Scanner *)payload;
     lexer->mark_end(lexer);
     if (scanner->pending_block_comment) {
@@ -130,19 +130,19 @@ bool tree_sitter_rake_external_scanner_scan(void *payload, TSLexer *lexer, const
     return false;
 }
 
-void *tree_sitter_rake_external_scanner_create(void) {
+void *tree_sitter_kambr_external_scanner_create(void) {
     Scanner *scanner = ts_calloc(1, sizeof(Scanner));
     array_init(&scanner->indents);
     return scanner;
 }
 
-void tree_sitter_rake_external_scanner_destroy(void *payload) {
+void tree_sitter_kambr_external_scanner_destroy(void *payload) {
     Scanner *scanner = (Scanner *)payload;
     array_delete(&scanner->indents);
     ts_free(scanner);
 }
 
-unsigned tree_sitter_rake_external_scanner_serialize(void *payload, char *buffer) {
+unsigned tree_sitter_kambr_external_scanner_serialize(void *payload, char *buffer) {
     Scanner *scanner = (Scanner *)payload;
     unsigned size = 1 + scanner->indents.size * sizeof(uint16_t);
     if (size > TREE_SITTER_SERIALIZATION_BUFFER_SIZE) return 0;
@@ -153,7 +153,7 @@ unsigned tree_sitter_rake_external_scanner_serialize(void *payload, char *buffer
     return size;
 }
 
-void tree_sitter_rake_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {
+void tree_sitter_kambr_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {
     Scanner *scanner = (Scanner *)payload;
     array_clear(&scanner->indents);
     scanner->pending_block_comment = length > 0 && buffer[0] != 0;

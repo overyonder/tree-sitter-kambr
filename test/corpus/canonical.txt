@@ -136,7 +136,7 @@ run survivors(particles: stack Samples) -> stack Samples:
               (tine_name))))))))
 
 ==================
-Fused flow and masked rake
+Fused flow and masked comb
 ==================
 
 scratch advance(positions: f32s, velocities: f32s) -> f32s:
@@ -144,7 +144,7 @@ scratch advance(positions: f32s, velocities: f32s) -> f32s:
   | result: f32s <| positions + scaled
   result
 
-rake safe_root(values: f32s) -> f32s:
+comb safe_root(values: f32s) -> f32s:
   tine #valid means values >= <0.0>
 
   through #valid else <0.0> into rooted:
@@ -201,7 +201,7 @@ rake safe_root(values: f32s) -> f32s:
       (expression
         (primary_expression
           (identifier)))))
-  (rake_definition
+  (comb_definition
     name: (identifier)
     (parameter_list
       (parameter

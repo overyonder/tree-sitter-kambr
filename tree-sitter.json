@@ -2,28 +2,28 @@
   "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
   "grammars": [
     {
-      "name": "rake",
-      "camelcase": "Rake",
-      "scope": "source.rake",
+      "name": "kambr",
+      "camelcase": "Kambr",
+      "scope": "source.kambr",
       "path": ".",
       "file-types": [
-        "rk"
+        "kambr"
       ],
       "highlights": "queries/highlights.scm",
-      "injection-regex": "^rake$"
+      "injection-regex": "^kambr$"
     }
   ],
   "metadata": {
-    "version": "0.7.0",
+    "version": "0.8.0",
     "license": "LicenseRef-MIT-SLOP",
-    "description": "Tree-sitter grammar for Rake, a vector-first SIMD language",
+    "description": "Tree-sitter grammar for Kambr, a vector-first SIMD language",
     "authors": [
       {
         "name": "Kieran Hannigan"
       }
     ],
     "links": {
-      "repository": "https://github.com/rakelang/tree-sitter-rake"
+      "repository": "https://github.com/rakelang/tree-sitter-kambr"
     }
   },
   "bindings": {

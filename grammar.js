@@ -1,4 +1,4 @@
-// Tree-sitter grammar for Rake's canonical source language.
+// Tree-sitter grammar for Kambr's canonical source language.
 // The generated parser is syntax-only; semantic and target guarantees remain
 // compiler checks. Indentation is structural: src/scanner.c supplies the
 // newline, indent and dedent tokens the compiler's layout filter produces, and
@@ -18,7 +18,7 @@ const PREC = {
 };
 
 export default grammar({
-  name: 'rake',
+  name: 'kambr',
 
   externals: $ => [$._newline, $._indent, $._dedent, $._error_sentinel, $.block_comment],
 
@@ -33,7 +33,7 @@ export default grammar({
       seq($.record_definition, $._newline),
       seq($.union_definition, $._newline),
       $.scratch_definition,
-      $.rake_definition,
+      $.comb_definition,
       seq($.global_tine_definition, $._newline),
       $.run_definition,
       $.slow_definition,
@@ -98,8 +98,8 @@ export default grammar({
       $._block,
     ),
 
-    rake_definition: $ => seq(
-      'rake',
+    comb_definition: $ => seq(
+      'comb',
       field('name', $.identifier),
       $.parameter_list,
       '->',

@@ -1,5 +1,5 @@
 {
-  description = "Pinned tools for Rake grammar and package checks";
+  description = "Pinned tools for Kambr grammar and package checks";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/418468ac9527e799809c900eda37cbff999199b6";
 
@@ -18,10 +18,10 @@
             ];
             shellHook = ''
               if [ -n "''${KAI_CARGO_TARGET_ROOT:-}" ]; then
-                export CARGO_TARGET_DIR="$KAI_CARGO_TARGET_ROOT/tree-sitter-rake"
+                export CARGO_TARGET_DIR="$KAI_CARGO_TARGET_ROOT/tree-sitter-kambr"
               else
-                export CARGO_TARGET_DIR="''${XDG_CACHE_HOME:-$HOME/.cache}/cargo-targets/tree-sitter-rake"
-                echo "tree-sitter-rake: host-managed Cargo storage unavailable; using $CARGO_TARGET_DIR" >&2
+                export CARGO_TARGET_DIR="''${XDG_CACHE_HOME:-$HOME/.cache}/cargo-targets/tree-sitter-kambr"
+                echo "tree-sitter-kambr: host-managed Cargo storage unavailable; using $CARGO_TARGET_DIR" >&2
               fi
             '';
           };

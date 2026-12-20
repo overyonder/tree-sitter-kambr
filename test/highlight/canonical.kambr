@@ -17,7 +17,7 @@ scratch advance(positions: f32s, velocities: f32s) -> f32s:
   result
 ~~^ variable
 
-rake safe_root(values: f32s) -> f32s:
+comb safe_root(values: f32s) -> f32s:
   tine #valid means values >= <0.0>
 ~~^ keyword
 ~~     ^ tag
@@ -34,7 +34,7 @@ tine #global(values: f32s) means values >= <0.0>
 ~~    ^ tag
 ~~            ^ variable.parameter
 
-rake global_root(values: f32s) -> f32s:
+comb global_root(values: f32s) -> f32s:
   through #global(values) into rooted:
     sqrt(values)
   sweep:
